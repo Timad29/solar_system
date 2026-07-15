@@ -1,0 +1,227 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+}
+
+canvas{
+    display:block;
+}
+
+#planetLabel {
+    position: fixed;
+    display: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    pointer-events: none;
+    z-index: 20;
+}
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+
+    background: rgba(0, 0, 15, 0.82);
+    backdrop-filter: blur(8px);
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#startScreen h1 {
+    margin: 0;
+    font-size: clamp(42px, 8vw, 90px);
+    letter-spacing: 10px;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+}
+
+#startScreen p {
+    margin: 15px 0 30px;
+    font-size: 18px;
+    opacity: 0.75;
+}
+
+#startButton {
+    padding: 14px 28px;
+    border: 1px solid white;
+    border-radius: 30px;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+#startButton:hover {
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#startScreen .author {
+    position: absolute;
+    bottom: 25px;
+    margin: 0;
+    font-size: 14px;
+}
+
+#startScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#planetCard {
+    position: fixed;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%) translateX(130%);
+
+    width: 300px;
+    padding: 28px;
+
+    color: white;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 30, 70, 0.92),
+            rgba(5, 8, 24, 0.95)
+        );
+
+    border: 1px solid rgba(120, 180, 255, 0.35);
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 35px rgba(60, 130, 255, 0.25),
+        inset 0 0 25px rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(16px);
+
+    font-family: Arial, sans-serif;
+    z-index: 30;
+
+    opacity: 0;
+    transition:
+        transform 0.45s ease,
+        opacity 0.45s ease;
+}
+
+#planetCard.show {
+    transform: translateY(-50%) translateX(0);
+    opacity: 1;
+}
+
+#planetCard h2 {
+    margin: 0 0 14px;
+    font-size: 32px;
+    letter-spacing: 1px;
+
+    background: linear-gradient(90deg, white, #7fc8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#planetCard p {
+    margin: 0;
+    line-height: 1.7;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+#closeCard {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+#closeCard:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: rotate(90deg);
+}
+
+#planetCard.show {
+    transform: translateY(-50%) translateX(0);
+}
+
+#planetCard h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+}
+
+#planetCard p {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+#closeCard {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    border: none;
+    background: transparent;
+    color: white;
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+#pauseButton {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 40;
+
+    padding: 12px 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+
+    background: rgba(10, 18, 45, 0.8);
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+    transition: 0.25s ease;
+}
+
+#pauseButton:hover {
+    background: rgba(40, 90, 180, 0.85);
+    transform: scale(1.05);
+}

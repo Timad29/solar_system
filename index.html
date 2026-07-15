@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.166.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.166.1/examples/jsm/"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="startScreen">
+    <h1>SOLAR SYSTEM</h1>
+    <p>Explore the universe</p>
+
+    <button id="startButton">Start Journey</button>
+
+    <p class="author">Made by Tima</p>
+</div>
+
+<canvas id="bg"></canvas>
+
+<div id="planetLabel"></div>
+
+<button id="pauseButton">⏸ Pause</button>
+
+<div id="planetCard">
+    <button id="closeCard">×</button>
+    <h2 id="planetTitle">Planet</h2>
+    <p id="planetInfo">Information</p>
+</div>
+
+<audio id="spaceMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
+
